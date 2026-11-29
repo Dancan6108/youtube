@@ -1,7 +1,7 @@
 <p align="center">
   <h1 align="center">YT DOWNLOADER</h1>
   <p align="center">Simple. Fast. Beats SABR.DOWNLOAD ANY VIDEO FROM YOUTUBE.</p>
-  <p align="center">AUTHOR <b>Dancan6108</b></p>
+  <p align="center">Vesion 2.34<b>Dancan6108</b></p>
 </p>
 
 <p align="center">
@@ -13,16 +13,24 @@
 ---
 
 ### Run it
-# On kali 0s(pc):**
+# On kali Os(pc):**
+
 git clone https://github.com/Dancan6108/youtube.git
+
 cd youtube
+
 pip install --break-system-packages -r requirements.txt
+
 python3 main.py
 
 
 **On Termux (Phone):**
+
 git clone https://github.com/Dancan6108/youtube.git
+
 cd youtube
+
 pip install -r requirements.txt
+
 python main.py
 
