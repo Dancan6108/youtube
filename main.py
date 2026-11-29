@@ -46,7 +46,7 @@ def main():
     print(f"  [2] Audio (mp3){RESET}")
     print(f"  [3] Exit\n")
 
-    choice = input(f"{YELLOW}Choose 1 / 2 / 3: {RESET}")
+    choice = input(f"{YELLOW}Select Option: {RESET}")
     if choice == "3":
         print(f"{RED}Qiuting.....!{RESET}")
         return
