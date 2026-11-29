@@ -1,35 +1,57 @@
-# Simple YouTube Downloader - by kiddie
-# Works on all Linux
+# YT DOWNLOADER - by Dancan6108
+# Cool version - works on all Linux
 
 import subprocess
 
-# This is the golden command that beats SABR
+# Colors - this is what makes it look cool
+GREEN = "\033[92m"
+CYAN = "\033[96m"
+YELLOW = "\033[93m"
+RED = "\033[91m"
+RESET = "\033[0m"
+BOLD = "\033[1m"
+
 BASE_COMMAND = [
     "yt-dlp",
     "--remote-components", "ejs:github",
     "--extractor-args", "youtube:player_client=android",
 ]
 
-def download(url, mode):
-    # mode = "video" or "mp3"
-    if mode == "mp3":
-        # 18 = small video, then convert to mp3
-        command = BASE_COMMAND + ["-f", "18", "-x", "--audio-format", "mp3", "--audio-quality", "5", url]
-    else:
-        # worst = small video, fast download
-        command = BASE_COMMAND + ["-f", "worst", url]
+def banner():
+    print(f"{CYAN}{BOLD}")
+    print("  __   __ _____   ____   _____  _    _ _      _____          _____  ______ _____  ")
+    print("  \\ \\ / /|_   _| |  _ \\ / ____|| |  | | |    |  __ \\   /\\   |  __ \\|  ____|  __ \\ ")
+    print("   \\ V /   | |   | |_) | |     | |  | | |    | |  | | /  \\  | |  | | |__  | |__) |")
+    print("    > <    | |   |  _ <| |     | |  | | |    | |  | |/ /\\ \\ | |  | |  __| |  _  / ")
+    print("   / . \\  _| |_  | |_) | |____ | |__| | |____| |__| / ____ \\| |__| | |____| | \\ \\ ")
+    print("  /_/ \\_\\|_____| |____/ \\_____| \\____/|______|_____/_/    \\_\\_____/|______|_|  \\_\\")
+    print(f"{RESET}")
+    print(f"{GREEN}  Made by Dancan6108  |  github.com/Dancan6108/youtube{RESET}")
+   
 
-    print(f"\nDownloading {mode}... please wait\n")
+def download(url, mode):
+    if mode == "mp3":
+        command = BASE_COMMAND + ["-f", "18", "-x", "--audio-format", "mp3", "--audio-quality", "5", url]
+        print(f"{GREEN}Downloading MP3...{RESET}")
+    else:
+        command = BASE_COMMAND + ["-f", "worst", url]
+        print(f"{CYAN}Downloading Video...{RESET}")
+
     subprocess.run(command)
-    print("\nDone! Check your folder.")
+    print(f"\n{GREEN}{BOLD}Download complete.{RESET}")
 
 def main():
-    print("=== YT DOWNLOADER ===")
-    print("1 = Video (mp4)")
-    print("2 = Audio (mp3)")
+    banner()
+    print(f"{BOLD}  [1] Video (mp4)")
+    print(f"  [2] Audio (mp3){RESET}")
+    print(f"  [3] Exit\n")
 
-    choice = input("Choose 1 or 2: ")
-    url = input("Paste video URL: ")
+    choice = input(f"{YELLOW}Choose 1 / 2 / 3: {RESET}")
+    if choice == "3":
+        print(f"{RED}Qiuting.....!{RESET}")
+        return
+
+    url = input(f"{YELLOW}Enter video URL: {RESET}")
 
     if choice == "2":
         download(url, "mp3")
